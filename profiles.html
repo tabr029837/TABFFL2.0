@@ -192,6 +192,17 @@
             cursor: pointer;
             text-align: left;
             border-bottom: 2px solid #cbd5e1;
+            flex-wrap: wrap;
+        }
+
+        .league-toggle > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .league-toggle > .league-count {
+            flex-shrink: 0;
+            text-align: right;
         }
 
         .league-toggle:hover,
@@ -206,10 +217,12 @@
             font-size: 1.35rem;
         }
 
-        .league-count {
-            color: #475569;
-            font-size: 0.9rem;
-            font-weight: 600;
+        .league-experience {
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: block;
+            margin-top: 4px;
         }
 
         .league-toggle[aria-expanded="true"] .league-count::after {
@@ -220,6 +233,12 @@
         .league-toggle[aria-expanded="false"] .league-count::after {
             content: " - Show";
             font-weight: 500;
+        }
+
+        .league-count {
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         .league-grid {
@@ -580,6 +599,12 @@
                         return aLastName.localeCompare(bLastName);
                     });
 
+                    // Calculate combined experience
+                    const combinedExperience = leagueProfiles.reduce((total, { stats }) => {
+                        const years = parseInt(stats.years, 10);
+                        return total + (isNaN(years) ? 0 : years);
+                    }, 0);
+
                     const cardsHtml = leagueProfiles.map(({ userData, stats }) => {
                         const fullName = `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || 'Anonymous';
                         const imgHtml = userData.profilePic ? `<img src="${userData.profilePic}" alt="${fullName} profile picture" style="max-width: 150px; height: auto; margin-bottom: 10px;">` : '';
@@ -612,10 +637,14 @@
 
                     const playerLabel = leagueProfiles.length === 1 ? 'player' : 'players';
                     const sectionId = `league-${leagueName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+                    const experienceLabel = combinedExperience === 1 ? 'year' : 'years';
                     return `
                         <section class="league-section">
                             <button class="league-toggle" type="button" aria-expanded="false" aria-controls="${sectionId}">
-                                <h3 class="league-title">${leagueName}</h3>
+                                <div>
+                                    <h3 class="league-title">${leagueName}</h3>
+                                    <span class="league-experience">Combined Experience: ${combinedExperience} ${experienceLabel}</span>
+                                </div>
                                 <span class="league-count">${leagueProfiles.length} ${playerLabel}</span>
                             </button>
                             <div class="league-grid" id="${sectionId}" hidden>

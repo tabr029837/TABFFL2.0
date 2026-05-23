@@ -605,6 +605,12 @@
                         return total + (isNaN(years) ? 0 : years);
                     }, 0);
 
+                    // Calculate combined championships
+                    const combinedChampionships = leagueProfiles.reduce((total, { stats }) => {
+                        const champs = parseInt(stats.champs, 10);
+                        return total + (isNaN(champs) ? 0 : champs);
+                    }, 0);
+
                     const cardsHtml = leagueProfiles.map(({ userData, stats }) => {
                         const fullName = `${userData.firstName || ''} ${userData.lastName || ''}`.trim() || 'Anonymous';
                         const imgHtml = userData.profilePic ? `<img src="${userData.profilePic}" alt="${fullName} profile picture" style="max-width: 150px; height: auto; margin-bottom: 10px;">` : '';
@@ -638,12 +644,14 @@
                     const playerLabel = leagueProfiles.length === 1 ? 'player' : 'players';
                     const sectionId = `league-${leagueName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
                     const experienceLabel = combinedExperience === 1 ? 'year' : 'years';
+                    const championshipLabel = combinedChampionships === 1 ? 'championship' : 'championships';
                     return `
                         <section class="league-section">
                             <button class="league-toggle" type="button" aria-expanded="false" aria-controls="${sectionId}">
                                 <div>
                                     <h3 class="league-title">${leagueName}</h3>
                                     <span class="league-experience">Combined Experience: ${combinedExperience} ${experienceLabel}</span>
+                                    <span class="league-experience">Combined Championships: ${combinedChampionships} ${championshipLabel}</span>
                                 </div>
                                 <span class="league-count">${leagueProfiles.length} ${playerLabel}</span>
                             </button>

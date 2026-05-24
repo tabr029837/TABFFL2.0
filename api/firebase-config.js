@@ -1,5 +1,5 @@
 export default function handler(req, res) {
-  const apiKey = process.env.FIREBASE_API_KEY || "AIzaSyCJPx-MqMGr8zH1bX_qSQ7E0UGi-rSSN0I";
+  const apiKey = process.env.FIREBASE_API_KEY || "AIzaSyA6AwumjRGcwMPqig87z_ZM2UovoIgVIcI";
 
   if (!apiKey) {
     return res.status(500).json({

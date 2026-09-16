@@ -84,6 +84,86 @@
             gap: 22px;
         }
 
+        .standings-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .standings-overview[hidden] {
+            display: none;
+        }
+
+        .snapshot-card {
+            display: grid;
+            gap: 12px;
+            padding: 18px;
+            border: 1px solid rgba(15, 23, 42, 0.35);
+            border-top: 4px solid #0f2747;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .snapshot-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+        }
+
+        .snapshot-header h3 {
+            margin: 0;
+            color: #0f2747;
+            font-size: 1.08rem;
+        }
+
+        .snapshot-header span {
+            color: #1d4ed8;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .snapshot-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .snapshot-row {
+            display: grid;
+            gap: 6px;
+            padding: 10px 12px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .snapshot-label {
+            color: #64748b;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .snapshot-result {
+            margin: 0;
+            color: #0f172a;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .snapshot-empty {
+            color: #64748b;
+            font-style: italic;
+        }
+
         .weekly-recap {
             display: grid;
             gap: 16px;
@@ -436,7 +516,13 @@
             </section>
 
             <section class="standings-shell">
+                <h2>Weekly Recap</h2>
+                <section id="standings-overview" class="standings-overview" hidden>
+                    <article id="current-standings-card" class="snapshot-card"></article>
+                    <article id="matchup-data-card" class="snapshot-card"></article>
+                </section>
                 <section id="weekly-recap" class="weekly-recap" hidden></section>
+                <h2>League Standings</h2>
                 <div id="standings-status" class="standings-status">Loading standings...</div>
                 <div id="standings-board" hidden></div>
             </section>
@@ -462,6 +548,8 @@
 
     <script>
         const STANDINGS_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleStandingsResponse&gid=1843094305&range=A1:AP14";
+        const CURRENT_STANDINGS_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleCurrentStandingsResponse&gid=1843094305&range=B16:C37";
+        const MATCHUP_DATA_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleMatchupDataResponse&gid=1843094305&range=H16:I37";
         const WEEKLY_RECAP_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleWeeklyRecapResponse&gid=1843094305&range=B16:C36";
         const STANDINGS_UPDATED_AT_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleStandingsUpdatedAtResponse&gid=1843094305&range=AL3:AL4";
         const DIVISIONS = [
@@ -476,6 +564,9 @@
 
         const standingsStatus = document.getElementById("standings-status");
         const standingsBoard = document.getElementById("standings-board");
+        const standingsOverview = document.getElementById("standings-overview");
+        const currentStandingsCard = document.getElementById("current-standings-card");
+        const matchupDataCard = document.getElementById("matchup-data-card");
         const weeklyRecap = document.getElementById("weekly-recap");
         const standingsUpdatedNote = document.getElementById("standings-updated-note");
 
@@ -570,6 +661,91 @@
             });
         }
 
+        function getSheetCellText(cell) {
+            if (!cell) {
+                return "";
+            }
+            return String(cell.f || cell.v || "").trim();
+        }
+
+        function parseAlternatingRows(rows) {
+            const entries = [];
+            for (let index = 1; index < rows.length - 1; index += 2) {
+                const currentRow = rows[index] || {};
+                const nextRow = rows[index + 1] || {};
+                const currentCells = currentRow.c || [];
+                const nextCells = nextRow.c || [];
+                const label = getSheetCellText(currentCells[0]);
+                const value = getSheetCellText(nextCells[0]);
+
+                if (!label && !value) {
+                    continue;
+                }
+
+                entries.push({
+                    label: label || "Event",
+                    value: value || "No result listed"
+                });
+            }
+            return entries;
+        }
+
+        function renderCurrentStandings(rows) {
+            const weekValue = rows[0] && rows[0].c && rows[0].c[1] ? getSheetCellText(rows[0].c[1]) : "";
+            const entries = parseAlternatingRows(rows).slice(0, 12);
+            if (!entries.length) {
+                currentStandingsCard.innerHTML = "";
+                standingsOverview.hidden = !matchupDataCard.innerHTML.trim();
+                return;
+            }
+
+            currentStandingsCard.innerHTML = `
+                <div class="snapshot-header">
+                    <h3>Last Week Matchups</h3>
+                    <span>Week ${weekValue || "1"}</span>
+                </div>
+                <div class="snapshot-list">
+                    ${entries.map((entry) => `
+                        <div class="snapshot-row">
+                            <span class="snapshot-label">${entry.label || "Event"}</span>
+                            <p class="snapshot-result">${entry.value || '<span class="snapshot-empty">No result listed</span>'}</p>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+            standingsOverview.hidden = false;
+        }
+
+        function parseMatchupRows(rows) {
+            return parseAlternatingRows(rows);
+        }
+
+        function renderMatchupData(rows) {
+            const weekValue = rows[0] && rows[0].c && rows[0].c[1] ? getSheetCellText(rows[0].c[1]) : "";
+            const entries = parseMatchupRows(rows).slice(0, 10);
+            if (!entries.length) {
+                matchupDataCard.innerHTML = "";
+                standingsOverview.hidden = !currentStandingsCard.innerHTML.trim();
+                return;
+            }
+
+            matchupDataCard.innerHTML = `
+                <div class="snapshot-header">
+                    <h3>Glimpse Into Next Week</h3>
+                    <span>Week ${weekValue || "2"}</span>
+                </div>
+                <div class="snapshot-list">
+                    ${entries.map((entry) => `
+                        <div class="snapshot-row">
+                            <span class="snapshot-label">${entry.label || "Event"}</span>
+                            <p class="snapshot-result">${entry.value || '<span class="snapshot-empty">No result listed</span>'}</p>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+            standingsOverview.hidden = false;
+        }
+
         function renderWeeklyRecap(recap) {
             if (!recap || !recap.groups.length) {
                 weeklyRecap.hidden = true;
@@ -660,7 +836,7 @@
         }
 
         function loadStandings() {
-            [STANDINGS_FEED_URL, WEEKLY_RECAP_FEED_URL, STANDINGS_UPDATED_AT_FEED_URL].forEach((url) => {
+            [STANDINGS_FEED_URL, CURRENT_STANDINGS_FEED_URL, MATCHUP_DATA_FEED_URL, WEEKLY_RECAP_FEED_URL, STANDINGS_UPDATED_AT_FEED_URL].forEach((url) => {
                 const script = document.createElement("script");
                 script.src = url;
                 script.async = true;
@@ -670,7 +846,9 @@
                         return;
                     }
 
-                    renderUpdatedNote(standingsUpdatedNote, "");
+                    if (url === STANDINGS_UPDATED_AT_FEED_URL) {
+                        renderUpdatedNote(standingsUpdatedNote, "");
+                    }
                 };
                 document.body.appendChild(script);
             });
@@ -746,6 +924,26 @@
                     summary: buildRecapSummary(group)
                 }));
             renderWeeklyRecap(recap);
+        };
+
+        window.handleCurrentStandingsResponse = (response) => {
+            if (!response || response.status !== "ok" || !response.table || !Array.isArray(response.table.rows)) {
+                currentStandingsCard.innerHTML = "";
+                return;
+            }
+
+            renderCurrentStandings(response.table.rows);
+            standingsOverview.hidden = !currentStandingsCard.innerHTML.trim() && !matchupDataCard.innerHTML.trim();
+        };
+
+        window.handleMatchupDataResponse = (response) => {
+            if (!response || response.status !== "ok" || !response.table || !Array.isArray(response.table.rows)) {
+                matchupDataCard.innerHTML = "";
+                return;
+            }
+
+            renderMatchupData(response.table.rows);
+            standingsOverview.hidden = !currentStandingsCard.innerHTML.trim() && !matchupDataCard.innerHTML.trim();
         };
 
         window.handleStandingsUpdatedAtResponse = (response) => {

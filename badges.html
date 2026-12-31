@@ -485,9 +485,9 @@
             line-height: 1;
         }
 
-        .badge-card-stars.tier-3 span:nth-child(1) { left: 50%; top: 34%; }
-        .badge-card-stars.tier-3 span:nth-child(2) { left: 38%; top: 60%; }
-        .badge-card-stars.tier-3 span:nth-child(3) { left: 62%; top: 60%; }
+        .badge-card-stars.tier-3 span:nth-child(1) { left: 50%; top: 24%; }
+        .badge-card-stars.tier-3 span:nth-child(2) { left: 32%; top: 66%; }
+        .badge-card-stars.tier-3 span:nth-child(3) { left: 68%; top: 66%; }
 
         .badge-card-stars.tier-5 {
             display: grid;
@@ -586,18 +586,18 @@
             }
 
             .badge-card {
-                padding: 10px;
+                padding: 9px;
             }
 
             .badge-card-category {
-                grid-template-columns: minmax(58px, 1fr) repeat(4, minmax(32px, 0.7fr)) minmax(32px, 0.9fr);
-                gap: 2px;
+                grid-template-columns: minmax(54px, 1fr) repeat(4, minmax(34px, 0.7fr)) minmax(34px, 0.9fr);
+                gap: 1px;
                 min-height: 62px;
             }
 
             .badge-card-column-headings {
-                grid-template-columns: minmax(58px, 1fr) repeat(4, minmax(32px, 0.7fr)) minmax(32px, 0.9fr);
-                gap: 2px;
+                grid-template-columns: minmax(54px, 1fr) repeat(4, minmax(34px, 0.7fr)) minmax(34px, 0.9fr);
+                gap: 1px;
             }
 
             .badge-card-elite-heading {
@@ -613,8 +613,8 @@
             }
 
             .badge-card-earned-row {
-                grid-template-columns: minmax(58px, 1fr) repeat(4, minmax(32px, 0.7fr)) minmax(32px, 0.9fr);
-                gap: 2px;
+                grid-template-columns: minmax(54px, 1fr) repeat(4, minmax(34px, 0.7fr)) minmax(34px, 0.9fr);
+                gap: 1px;
             }
 
             .badge-card-tier-heading,
@@ -624,8 +624,8 @@
             }
 
             .badge-card-medallion {
-                width: 32px;
-                height: 32px;
+                width: 34px;
+                height: 34px;
                 font-size: 0.72rem;
             }
 
@@ -1098,6 +1098,10 @@
             return person.badges.filter((badge) => badge.value && badge.value.toLowerCase() !== "none");
         }
 
+        function getTotalEarnedBadgeCount(person) {
+            return getEarnedBadges(person).reduce((total, badge) => total + (Number(badge.tier) || 1), 0);
+        }
+
         function getTierPriorityCounts(earnedBadges) {
             return earnedBadges.reduce((counts, badge) => {
                 counts[badge.tier] = (counts[badge.tier] || 0) + 1;
@@ -1427,7 +1431,7 @@
             badgeCardResults.innerHTML = matches.map((person) => `
                 <button class="badge-card-result${selectedBadgeCardPerson && selectedBadgeCardPerson.name === person.name ? " active" : ""}" type="button" data-badge-card-person="${escapeBadgeCardText(person.name)}">
                     <span>${escapeBadgeCardText(person.name)}</span>
-                    <span class="card-result-tag">${getEarnedBadges(person).length} badges</span>
+                    <span class="card-result-tag">${getTotalEarnedBadgeCount(person)} badge${getTotalEarnedBadgeCount(person) === 1 ? "" : "s"} earned</span>
                 </button>
             `).join("");
         }
@@ -1460,26 +1464,26 @@
         .badge-card-header { display:flex; justify-content:space-between; align-items:end; gap:12px; padding-bottom:10px; margin-bottom:5px; border-bottom:2px solid #0f766e; }
         .badge-card-kicker { margin:0 0 4px; color:#0f766e; font:800 9pt Arial,sans-serif; letter-spacing:1px; text-transform:uppercase; }
         .badge-card-header h4 { margin:0; font-size:25pt; }
-        .badge-card-column-headings,.badge-card-category { display:grid; grid-template-columns:1.2fr repeat(4,1fr) 1.05fr; gap:8px; align-items:center; }
+        .badge-card-column-headings,.badge-card-category { display:grid; grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr)) minmax(0,1.05fr); gap:8px; align-items:center; }
         .badge-card-column-headings { margin-bottom:4px; }
         .badge-card-tier-heading,.badge-card-elite-heading { display:grid; place-items:center; min-width:0; min-height:19pt; padding:4px 2px; border-radius:6px 6px 0 0; font:800 7pt Arial,sans-serif; line-height:1; text-align:center; text-transform:uppercase; }
         .badge-card-tier-heading.tier-1 { background:#dbeafe; color:#1d4ed8; } .badge-card-tier-heading.tier-2 { background:#ffedd5; color:#9a3412; } .badge-card-tier-heading.tier-3 { background:#e2e8f0; color:#475569; } .badge-card-tier-heading.tier-4 { background:#fef3c7; color:#854d0e; }
         .badge-card-elite-heading { background:#334155; color:#fff; letter-spacing:1px; }
         .badge-card-category { min-height:57px; border-bottom:1px solid #cbd5e1; }
-        .badge-card-category-name { font:800 11pt Arial,sans-serif; }
+        .badge-card-category-name { min-width:0; font:800 11pt Arial,sans-serif; overflow-wrap:anywhere; }
         .badge-card-category-name.is-acquisitions { font-size:9pt; }
         .badge-card-slot { display:grid; justify-items:center; gap:3px; min-width:0; color:#94a3b8; }
         .badge-card-medallion { display:grid; place-items:center; width:34px; height:34px; border:2px solid currentColor; border-radius:50%; font:800 9pt Arial,sans-serif; }
         .badge-card-stars { display:flex; align-items:center; justify-content:center; white-space:nowrap; line-height:1; }
         .badge-card-stars.tier-3 { position:relative; display:block; width:100%; height:100%; }
         .badge-card-stars.tier-3 span { position:absolute; transform:translate(-50%,-50%); line-height:1; }
-        .badge-card-stars.tier-3 span:nth-child(1) { left:50%; top:34%; } .badge-card-stars.tier-3 span:nth-child(2) { left:38%; top:60%; } .badge-card-stars.tier-3 span:nth-child(3) { left:62%; top:60%; }
+        .badge-card-stars.tier-3 span:nth-child(1) { left:50%; top:24%; } .badge-card-stars.tier-3 span:nth-child(2) { left:32%; top:66%; } .badge-card-stars.tier-3 span:nth-child(3) { left:68%; top:66%; }
         .badge-card-stars.tier-4 { display:grid; grid-template-columns:repeat(2,auto); grid-template-rows:repeat(2,auto); gap:0 1px; font-size:7pt; }
         .badge-card-stars.tier-5 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); place-self:center; width:60%; height:60%; font-size:6pt; }
         .badge-card-stars.tier-5 span { justify-self:center; align-self:center; line-height:1; }
         .badge-card-stars.tier-5 span:nth-child(1) { grid-area:1/2; } .badge-card-stars.tier-5 span:nth-child(2) { grid-area:2/3; } .badge-card-stars.tier-5 span:nth-child(3) { grid-area:3/3; } .badge-card-stars.tier-5 span:nth-child(4) { grid-area:3/1; } .badge-card-stars.tier-5 span:nth-child(5) { grid-area:2/1; }
         .badge-card-slot-label { color:#475569; font:8pt Arial,sans-serif; text-align:center; overflow-wrap:anywhere; }
-        .badge-card-earned-row { display:grid; grid-template-columns:1.2fr repeat(4,1fr) 1.05fr; gap:8px; align-items:center; padding-top:8px; border-top:2px solid #0f766e; }
+        .badge-card-earned-row { display:grid; grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr)) minmax(0,1.05fr); gap:8px; align-items:center; padding-top:8px; border-top:2px solid #0f766e; }
         .badge-card-earned-label,.badge-card-earned-count { color:#334155; font:800 8pt Arial,sans-serif; text-align:center; }
         .badge-card-earned-label { text-align:left; }
         .badge-card-slot.tier-1 { color:var(--tier-1); } .badge-card-slot.tier-2 { color:var(--tier-2); } .badge-card-slot.tier-3 { color:var(--tier-3); } .badge-card-slot.tier-4 { color:var(--tier-4); }

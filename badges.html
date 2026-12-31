@@ -226,6 +226,336 @@
             font-size: 1.15rem;
         }
 
+        .badge-card-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.5fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .badge-card-builder,
+        .badge-card-preview-panel {
+            padding: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.35);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .badge-card-builder h3,
+        .badge-card-preview-panel h3 {
+            margin: 0 0 10px;
+            color: #0f2747;
+        }
+
+        .badge-card-builder p,
+        .badge-card-preview-panel p {
+            margin: 0;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        .badge-card-builder label {
+            display: block;
+            margin: 16px 0 8px;
+            color: #0f2747;
+            font-weight: 700;
+        }
+
+        .badge-card-search {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font: inherit;
+            color: #0f172a;
+            background: #fff;
+        }
+
+        .badge-card-results {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .badge-card-result {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #fff;
+            color: #0f172a;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .badge-card-result.active {
+            border-color: #0f766e;
+            background: #ccfbf1;
+        }
+
+        .badge-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .badge-card-action {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 999px;
+            background: #0f766e;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .badge-card-action.secondary {
+            background: #334155;
+        }
+
+        .badge-card-action:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .badge-card-meta {
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+
+        .badge-card {
+            --tier-1: #1d4ed8;
+            --tier-1-soft: #dbeafe;
+            --tier-2: #b45309;
+            --tier-2-soft: #ffedd5;
+            --tier-3: #64748b;
+            --tier-3-soft: #e2e8f0;
+            --tier-4: #a16207;
+            --tier-4-soft: #fef3c7;
+            padding: 22px;
+            border: 1px solid #94a3b8;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fff, #f0fdfa 55%, #e2e8f0);
+            color: #0f172a;
+        }
+
+        .badge-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #0f766e;
+        }
+
+        .badge-card-kicker {
+            margin: 0 0 5px;
+            color: #0f766e;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .badge-card-header h4 {
+            margin: 0;
+            font-size: 1.6rem;
+            overflow-wrap: anywhere;
+        }
+
+        .badge-card-column-headings {
+            display: grid;
+            grid-template-columns: minmax(125px, 1.1fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.05fr);
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .badge-card-elite-heading {
+            padding: 6px 2px;
+            border-radius: 6px 6px 0 0;
+            background: #334155;
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-align: center;
+        }
+
+        .badge-card-total {
+            flex: 0 0 auto;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .badge-card-category {
+            display: grid;
+            grid-template-columns: minmax(125px, 1.1fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.05fr);
+            gap: 8px;
+            align-items: center;
+            min-height: 68px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .badge-card-category-name {
+            padding-right: 6px;
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .badge-card-slot {
+            display: grid;
+            justify-items: center;
+            gap: 4px;
+            min-width: 0;
+            color: #94a3b8;
+        }
+
+        .badge-card-medallion {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            color: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .badge-card-stars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .badge-card-stars.tier-4 {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            grid-template-rows: repeat(2, auto);
+            gap: 0 1px;
+            font-size: 0.65rem;
+        }
+
+        .badge-card-stars.tier-5 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            place-self: center;
+            width: 60%;
+            height: 60%;
+            font-size: 0.52rem;
+        }
+
+        .badge-card-stars.tier-5 span { justify-self: center; align-self: center; line-height: 1; }
+        .badge-card-stars.tier-5 span:nth-child(1) { grid-area: 1 / 2; }
+        .badge-card-stars.tier-5 span:nth-child(2) { grid-area: 2 / 3; }
+        .badge-card-stars.tier-5 span:nth-child(3) { grid-area: 3 / 3; }
+        .badge-card-stars.tier-5 span:nth-child(4) { grid-area: 3 / 1; }
+        .badge-card-stars.tier-5 span:nth-child(5) { grid-area: 2 / 1; }
+
+        @media (max-width: 520px) {
+            .badge-card-stars.tier-4 { font-size: 0.58rem; }
+            .badge-card-stars.tier-5 { font-size: 0.42rem; }
+        }
+
+        .badge-card-slot-label {
+            max-width: 100%;
+            color: #475569;
+            font-size: 0.62rem;
+            line-height: 1.15;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .badge-card-slot.tier-1 { color: var(--tier-1); }
+        .badge-card-slot.tier-2 { color: var(--tier-2); }
+        .badge-card-slot.tier-3 { color: var(--tier-3); }
+        .badge-card-slot.tier-4 { color: var(--tier-4); }
+        .badge-card-slot.tier-5 {
+            align-self: stretch;
+            padding: 4px 0;
+            border-radius: 6px;
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        .badge-card-slot.earned.tier-1 .badge-card-medallion { background: var(--tier-1-soft); }
+        .badge-card-slot.earned.tier-2 .badge-card-medallion { background: var(--tier-2-soft); }
+        .badge-card-slot.earned.tier-3 .badge-card-medallion { background: var(--tier-3-soft); }
+        .badge-card-slot.earned.tier-4 .badge-card-medallion { background: var(--tier-4-soft); }
+        .badge-card-slot.earned.tier-5 .badge-card-medallion { background: #0f172a; }
+
+        .badge-card-slot.tier-5 .badge-card-slot-label { color: #f8fafc; }
+
+        .badge-card-empty {
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 860px) {
+            .badge-card-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .view-switcher {
+                display: flex;
+                width: 100%;
+                flex-wrap: wrap;
+                border-radius: 14px;
+            }
+
+            .view-switcher .view-button {
+                flex: 1 1 auto;
+                padding: 8px 10px;
+                font-size: 0.82rem;
+            }
+
+            .badge-card {
+                padding: 14px;
+            }
+
+            .badge-card-category {
+                grid-template-columns: minmax(68px, 1fr) repeat(4, minmax(25px, 0.7fr)) minmax(38px, 0.9fr);
+                gap: 3px;
+                min-height: 62px;
+            }
+
+            .badge-card-column-headings {
+                grid-template-columns: minmax(68px, 1fr) repeat(4, minmax(25px, 0.7fr)) minmax(38px, 0.9fr);
+                gap: 3px;
+            }
+
+            .badge-card-elite-heading {
+                font-size: 0.58rem;
+            }
+
+            .badge-card-category-name {
+                font-size: 0.74rem;
+            }
+
+            .badge-card-medallion {
+                width: 32px;
+                height: 32px;
+                font-size: 0.72rem;
+            }
+
+        }
+
         .person-badges {
             display: flex;
             flex-wrap: wrap;
@@ -276,6 +606,13 @@
             background: linear-gradient(135deg, #fef3c7, #fde68a);
             border-color: #ca8a04;
             color: #854d0e;
+        }
+
+        .badge-pill.tier-5,
+        .badge-group.tier-5 {
+            background: linear-gradient(135deg, #475569, #1e293b);
+            border-color: #0f172a;
+            color: #f8fafc;
         }
 
         .leaderboard-list {
@@ -524,6 +861,7 @@
                         <div class="view-switcher" role="tablist" aria-label="Badge views">
                             <button id="profile-view-button" class="view-button active" type="button" role="tab" aria-selected="true" aria-controls="profile-view">Profile View</button>
                             <button id="tier-view-button" class="view-button" type="button" role="tab" aria-selected="false" aria-controls="tier-view">Tier View</button>
+                            <button id="badge-card-view-button" class="view-button" type="button" role="tab" aria-selected="false" aria-controls="badge-card-view">View Badge Card</button>
                         </div>
                     </div>
 
@@ -556,6 +894,26 @@
                     <section id="tier-view" class="badge-view" hidden>
                         <section id="categories-grid" class="categories-grid" aria-label="Badge categories"></section>
                     </section>
+
+                    <section id="badge-card-view" class="badge-view" hidden>
+                        <div class="badge-card-layout">
+                            <section class="badge-card-builder" aria-label="Choose badge card manager">
+                                <h3>Badge Collector</h3>
+                                <p>Choose a manager to see their earned badges across all seven categories.</p>
+                                <label for="badge-card-search">Find a manager</label>
+                                <input id="badge-card-search" class="badge-card-search" type="search" placeholder="Search by name..." autocomplete="off">
+                                <div id="badge-card-results" class="badge-card-results"></div>
+                            </section>
+                            <section class="badge-card-preview-panel" aria-label="Badge card preview">
+                                <h3>Badge Card</h3>
+                                <div class="badge-card-actions">
+                                    <button id="download-badge-card-button" class="badge-card-action secondary" type="button" disabled>Download PDF</button>
+                                    <span id="badge-card-meta" class="badge-card-meta">Choose a manager to view their card</span>
+                                </div>
+                                <div id="badge-card-preview"></div>
+                            </section>
+                        </div>
+                    </section>
                 </section>
             </section>
         </main>
@@ -580,6 +938,7 @@
 
     <script>
         const BADGES_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleBadgesResponse&gid=1504575350&range=A1:I";
+        const BADGE_THRESHOLDS_FEED_URL = "https://docs.google.com/spreadsheets/d/133F4tY-UGVYqXR2H4ihMtPwq8d8LGwD5QZwszLke4_Y/gviz/tq?tqx=responseHandler:handleBadgeThresholdsResponse&gid=1504575350&range=L3:S8";
         const badgesStatus = document.getElementById("badges-status");
         const badgesApp = document.getElementById("badges-app");
         const categoriesGrid = document.getElementById("categories-grid");
@@ -589,13 +948,20 @@
         const searchResults = document.getElementById("search-results");
         const profileView = document.getElementById("profile-view");
         const tierView = document.getElementById("tier-view");
+        const badgeCardView = document.getElementById("badge-card-view");
         const profileViewButton = document.getElementById("profile-view-button");
         const tierViewButton = document.getElementById("tier-view-button");
+        const badgeCardViewButton = document.getElementById("badge-card-view-button");
         const allStatusButton = document.getElementById("all-status-button");
         const activeStatusButton = document.getElementById("active-status-button");
         const statusTitle = document.getElementById("status-title");
         const statusSubtitle = document.getElementById("status-subtitle");
         const profilesTitle = document.getElementById("profiles-title");
+        const badgeCardSearch = document.getElementById("badge-card-search");
+        const badgeCardResults = document.getElementById("badge-card-results");
+        const badgeCardPreview = document.getElementById("badge-card-preview");
+        const badgeCardMeta = document.getElementById("badge-card-meta");
+        const downloadBadgeCardButton = document.getElementById("download-badge-card-button");
         const BASE_TIER_LABELS = new Set([
             "30+ Wins",
             "5+ Years",
@@ -608,7 +974,9 @@
 
         let people = [];
         let badgeHeaders = [];
+        let badgeThresholdsByCategory = new Map();
         let statusFilter = "all";
+        let selectedBadgeCardPerson = null;
 
         function showBadgesError() {
             badgesStatus.hidden = false;
@@ -659,13 +1027,13 @@
             return earnedBadges.reduce((counts, badge) => {
                 counts[badge.tier] = (counts[badge.tier] || 0) + 1;
                 return counts;
-            }, { 1: 0, 2: 0, 3: 0, 4: 0 });
+            }, { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
         }
 
         function compareBadgePriority(aEarnedBadges, bEarnedBadges) {
             const aCounts = getTierPriorityCounts(aEarnedBadges);
             const bCounts = getTierPriorityCounts(bEarnedBadges);
-            const tieBreakOrder = [4, 3, 2, 1];
+            const tieBreakOrder = [5, 4, 3, 2, 1];
 
             for (const tier of tieBreakOrder) {
                 const difference = bCounts[tier] - aCounts[tier];
@@ -690,6 +1058,10 @@
                 return "tier-4";
             }
 
+            if (tier === 5) {
+                return "tier-5";
+            }
+
             return "tier-1";
         }
 
@@ -712,7 +1084,20 @@
             return numericValue + champBonus + pointBonus + percentBonus + yearBonus + acquisitionBonus + poBonus;
         }
 
-        function getTierNumber(label, allLabels) {
+        function getTierNumber(label, allLabels, category) {
+            const thresholds = badgeThresholdsByCategory.get(category);
+            if (thresholds && thresholds.length) {
+                const numericMatch = String(label || "").match(/[\d,]+/);
+                const earnedAmount = numericMatch ? Number(numericMatch[0].replace(/,/g, "")) : Number.NaN;
+                const earnedTier = thresholds.reduce((highestTier, threshold) => (
+                    earnedAmount >= threshold.amount ? Math.max(highestTier, threshold.tier) : highestTier
+                ), 0);
+
+                if (earnedTier) {
+                    return earnedTier;
+                }
+            }
+
             const sortedLabels = [...allLabels].sort((a, b) => extractBadgeScore(a) - extractBadgeScore(b));
             const index = sortedLabels.indexOf(label);
 
@@ -720,7 +1105,7 @@
                 return BASE_TIER_LABELS.has(label) ? 1 : 4;
             }
 
-            return Math.min(index + 1, 4);
+            return Math.min(index + 1, 5);
         }
 
         function renderLeaderboard() {
@@ -764,7 +1149,8 @@
                 1: "Platinum",
                 2: "Bronze",
                 3: "Silver",
-                4: "Gold"
+                4: "Gold",
+                5: "Elite"
             };
 
             return Object.keys(tierLabels)
@@ -864,12 +1250,172 @@
 
         function setActiveView(view) {
             const showProfileView = view === "profile";
+            const showTierView = view === "tier";
+            const showBadgeCardView = view === "badge-card";
             profileView.hidden = !showProfileView;
-            tierView.hidden = showProfileView;
+            tierView.hidden = !showTierView;
+            badgeCardView.hidden = !showBadgeCardView;
             profileViewButton.classList.toggle("active", showProfileView);
-            tierViewButton.classList.toggle("active", !showProfileView);
+            tierViewButton.classList.toggle("active", showTierView);
+            badgeCardViewButton.classList.toggle("active", showBadgeCardView);
             profileViewButton.setAttribute("aria-selected", showProfileView ? "true" : "false");
-            tierViewButton.setAttribute("aria-selected", showProfileView ? "false" : "true");
+            tierViewButton.setAttribute("aria-selected", showTierView ? "true" : "false");
+            badgeCardViewButton.setAttribute("aria-selected", showBadgeCardView ? "true" : "false");
+        }
+
+        function escapeBadgeCardText(value) {
+            return String(value || "").replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        function createBadgeCardMarkup(person) {
+            const earnedBadges = getEarnedBadges(person);
+            const categoryRows = badgeHeaders.map((category, index) => {
+                const badge = person.badges[index];
+                const earned = badge && badge.value && badge.value.toLowerCase() !== "none";
+                const tier = earned ? Math.min(Math.max(Number(badge.tier) || 1, 1), 5) : 0;
+                const thresholds = badgeThresholdsByCategory.get(category) || [];
+                const slots = [1, 2, 3, 4, 5].map((slotTier) => {
+                    const isEarned = tier >= slotTier;
+                    const stars = isEarned
+                        ? `<span class="badge-card-stars tier-${slotTier}">${"\u2605".repeat(slotTier).split("").map((star) => `<span>${star}</span>`).join("")}</span>`
+                        : "";
+                    const threshold = thresholds.find((entry) => entry.tier === slotTier);
+                    const thresholdLabel = category === "Points" && threshold
+                        ? `${(threshold.amount / 1000).toLocaleString()}K`
+                        : threshold && threshold.label;
+                    const amountLabel = threshold ? `${escapeBadgeCardText(thresholdLabel)}+` : "";
+
+                    return `
+                        <div class="badge-card-slot tier-${slotTier}${isEarned ? " earned" : ""}" aria-label="Tier ${slotTier}${isEarned ? ` earned at ${amountLabel}` : ` requires ${amountLabel}`}">
+                            <span class="badge-card-medallion${isEarned ? "" : " badge-card-empty"}">${stars}</span>
+                            <span class="badge-card-slot-label">${amountLabel}</span>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="badge-card-category">
+                        <div class="badge-card-category-name">${escapeBadgeCardText(category)}</div>
+                        ${slots}
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <article class="badge-card">
+                    <header class="badge-card-header">
+                        <div>
+                            <p class="badge-card-kicker">TABFFL Badge Collector</p>
+                            <h4>${escapeBadgeCardText(person.name)}</h4>
+                        </div>
+                        <span class="badge-card-total">${earnedBadges.length} / ${badgeHeaders.length} earned</span>
+                    </header>
+                    <div class="badge-card-column-headings" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span class="badge-card-elite-heading">ELITE</span>
+                    </div>
+                    <div class="badge-card-categories">${categoryRows}</div>
+                </article>
+            `;
+        }
+
+        function renderBadgeCardResults() {
+            const query = badgeCardSearch.value.trim().toLowerCase();
+            const matches = getFilteredPeople()
+                .filter((person) => person.name.toLowerCase().includes(query))
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .slice(0, 80);
+
+            if (!matches.length) {
+                badgeCardResults.innerHTML = `<div class="search-copy">No managers found.</div>`;
+                return;
+            }
+
+            badgeCardResults.innerHTML = matches.map((person) => `
+                <button class="badge-card-result${selectedBadgeCardPerson && selectedBadgeCardPerson.name === person.name ? " active" : ""}" type="button" data-badge-card-person="${escapeBadgeCardText(person.name)}">
+                    <span>${escapeBadgeCardText(person.name)}</span>
+                    <span class="card-result-tag">${getEarnedBadges(person).length} badges</span>
+                </button>
+            `).join("");
+        }
+
+        function selectBadgeCardPerson(name) {
+            selectedBadgeCardPerson = getFilteredPeople().find((person) => person.name === name) || null;
+            if (!selectedBadgeCardPerson) {
+                return;
+            }
+
+            badgeCardPreview.innerHTML = createBadgeCardMarkup(selectedBadgeCardPerson);
+            badgeCardMeta.textContent = `Showing ${selectedBadgeCardPerson.name}`;
+            downloadBadgeCardButton.disabled = false;
+            renderBadgeCardResults();
+        }
+
+        function createBadgeCardPrintDocument(person) {
+            const cardMarkup = createBadgeCardMarkup(person);
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>${escapeBadgeCardText(person.name)} Badge Card</title>
+    <style>
+        @page { size: landscape; margin: 0.35in; }
+        * { box-sizing: border-box; }
+        body { margin: 0; color: #0f172a; font-family: Georgia, "Times New Roman", serif; }
+        .badge-card { --tier-1:#1d4ed8; --tier-1-soft:#dbeafe; --tier-2:#b45309; --tier-2-soft:#ffedd5; --tier-3:#64748b; --tier-3-soft:#e2e8f0; --tier-4:#a16207; --tier-4-soft:#fef3c7; padding: 18px; border: 1px solid #94a3b8; border-radius: 14px; background: linear-gradient(145deg,#fff,#f0fdfa 55%,#e2e8f0); }
+        .badge-card-header { display:flex; justify-content:space-between; align-items:end; gap:12px; padding-bottom:10px; margin-bottom:5px; border-bottom:2px solid #0f766e; }
+        .badge-card-kicker { margin:0 0 4px; color:#0f766e; font:800 9pt Arial,sans-serif; letter-spacing:1px; text-transform:uppercase; }
+        .badge-card-header h4 { margin:0; font-size:25pt; }
+        .badge-card-total { color:#334155; font:700 10pt Arial,sans-serif; }
+        .badge-card-column-headings,.badge-card-category { display:grid; grid-template-columns:1.2fr repeat(4,1fr) 1.05fr; gap:8px; align-items:center; }
+        .badge-card-column-headings { margin-bottom:4px; }
+        .badge-card-elite-heading { padding:6px 2px; border-radius:6px 6px 0 0; background:#334155; color:#fff; font:800 7pt Arial,sans-serif; letter-spacing:1px; text-align:center; }
+        .badge-card-category { min-height:57px; border-bottom:1px solid #cbd5e1; }
+        .badge-card-category-name { font:800 11pt Arial,sans-serif; }
+        .badge-card-slot { display:grid; justify-items:center; gap:3px; min-width:0; color:#94a3b8; }
+        .badge-card-medallion { display:grid; place-items:center; width:34px; height:34px; border:2px solid currentColor; border-radius:50%; font:800 9pt Arial,sans-serif; }
+        .badge-card-stars { display:flex; align-items:center; justify-content:center; white-space:nowrap; line-height:1; }
+        .badge-card-stars.tier-4 { display:grid; grid-template-columns:repeat(2,auto); grid-template-rows:repeat(2,auto); gap:0 1px; font-size:7pt; }
+        .badge-card-stars.tier-5 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); place-self:center; width:60%; height:60%; font-size:6pt; }
+        .badge-card-stars.tier-5 span { justify-self:center; align-self:center; line-height:1; }
+        .badge-card-stars.tier-5 span:nth-child(1) { grid-area:1/2; } .badge-card-stars.tier-5 span:nth-child(2) { grid-area:2/3; } .badge-card-stars.tier-5 span:nth-child(3) { grid-area:3/3; } .badge-card-stars.tier-5 span:nth-child(4) { grid-area:3/1; } .badge-card-stars.tier-5 span:nth-child(5) { grid-area:2/1; }
+        .badge-card-slot-label { color:#475569; font:8pt Arial,sans-serif; text-align:center; overflow-wrap:anywhere; }
+        .badge-card-slot.tier-1 { color:var(--tier-1); } .badge-card-slot.tier-2 { color:var(--tier-2); } .badge-card-slot.tier-3 { color:var(--tier-3); } .badge-card-slot.tier-4 { color:var(--tier-4); }
+        .badge-card-slot.tier-5 { align-self:stretch; padding:4px 0; border-radius:6px; background:#334155; color:#f8fafc; }
+        .badge-card-slot.earned.tier-1 .badge-card-medallion { background:var(--tier-1-soft); } .badge-card-slot.earned.tier-2 .badge-card-medallion { background:var(--tier-2-soft); } .badge-card-slot.earned.tier-3 .badge-card-medallion { background:var(--tier-3-soft); } .badge-card-slot.earned.tier-4 .badge-card-medallion { background:var(--tier-4-soft); }
+        .badge-card-slot.earned.tier-5 .badge-card-medallion { background:#0f172a; } .badge-card-slot.tier-5 .badge-card-slot-label { color:#f8fafc; }
+        .badge-card-empty { color:#cbd5e1; }
+    </style>
+</head>
+<body>
+    ${cardMarkup}
+</body>
+</html>`;
+        }
+
+        function downloadBadgeCardAsPdf() {
+            if (!selectedBadgeCardPerson) {
+                return;
+            }
+
+            const printWindow = window.open("", "_blank", "width=1280,height=900");
+            if (!printWindow) {
+                badgeCardMeta.textContent = "Allow pop-ups to export the card as a PDF.";
+                return;
+            }
+
+            printWindow.document.open();
+            printWindow.document.write(createBadgeCardPrintDocument(selectedBadgeCardPerson));
+            printWindow.document.close();
+            printWindow.focus();
+            badgeCardMeta.textContent = "Badge card opened. Use your browser's print function to save as PDF.";
         }
 
         function renderSearchResults(query) {
@@ -918,7 +1464,7 @@
                     .sort((a, b) => extractBadgeScore(b[0]) - extractBadgeScore(a[0]))
                     .map(([label, peopleWithBadge]) => ({
                         label,
-                        tier: getTierNumber(label, groupMap.keys()),
+                        tier: getTierNumber(label, groupMap.keys(), header),
                         people: peopleWithBadge.sort((a, b) => a.localeCompare(b))
                     }));
 
@@ -929,11 +1475,46 @@
             });
         }
 
+        function applyBadgeTiers() {
+            const allCategories = buildCategories(badgeHeaders, people);
+
+            people = people.map((person) => ({
+                ...person,
+                badges: person.badges.map((badge) => {
+                    const matchingCategory = allCategories.find((category) => category.name === badge.category);
+                    const matchingGroup = matchingCategory
+                        ? matchingCategory.groups.find((group) => group.label === badge.value)
+                        : null;
+
+                    return {
+                        ...badge,
+                        tier: matchingGroup ? matchingGroup.tier : 1
+                    };
+                })
+            }));
+
+            if (selectedBadgeCardPerson) {
+                selectedBadgeCardPerson = people.find((person) => person.name === selectedBadgeCardPerson.name) || null;
+                if (selectedBadgeCardPerson) {
+                    badgeCardPreview.innerHTML = createBadgeCardMarkup(selectedBadgeCardPerson);
+                }
+            }
+
+            renderBadgesApp();
+        }
+
         function loadBadges() {
             const script = document.createElement("script");
             script.src = BADGES_FEED_URL;
             script.async = true;
             script.onerror = showBadgesError;
+            document.body.appendChild(script);
+        }
+
+        function loadBadgeThresholds() {
+            const script = document.createElement("script");
+            script.src = BADGE_THRESHOLDS_FEED_URL;
+            script.async = true;
             document.body.appendChild(script);
         }
 
@@ -947,6 +1528,7 @@
             renderProfileDirectory();
             renderCategories();
             renderSearchResults(badgeSearchInput.value);
+            renderBadgeCardResults();
         }
 
         function setStatusFilter(nextFilter) {
@@ -979,29 +1561,41 @@
 
             const allCategories = buildCategories(badgeHeaders, people);
 
-            people = people.map((person) => ({
-                ...person,
-                badges: person.badges.map((badge) => {
-                    const matchingCategory = allCategories.find((category) => category.name === badge.category);
-                    const matchingGroup = matchingCategory
-                        ? matchingCategory.groups.find((group) => group.label === badge.value)
-                        : null;
-
-                    return {
-                        ...badge,
-                        tier: matchingGroup ? matchingGroup.tier : 1
-                    };
-                })
-            }));
-
             if (!people.length || !allCategories.length) {
                 showBadgesError();
                 return;
             }
 
-            renderBadgesApp();
+            applyBadgeTiers();
             badgesApp.hidden = false;
             badgesStatus.hidden = true;
+        };
+
+        window.handleBadgeThresholdsResponse = (response) => {
+            if (!response || response.status !== "ok" || !response.table || !Array.isArray(response.table.rows) || !Array.isArray(response.table.cols)) {
+                return;
+            }
+
+            const categories = response.table.cols.slice(1).map((column) => (column.label || "").trim());
+            badgeThresholdsByCategory = new Map(categories.map((category, categoryIndex) => {
+                const thresholds = response.table.rows.map((row) => {
+                    const cells = row.c || [];
+                    const tierName = String((cells[0] && cells[0].v) || "");
+                    const tierMatch = tierName.match(/\d+/);
+                    const tier = /elite/i.test(tierName) ? 5 : Number(tierMatch && tierMatch[0]);
+                    const amountCell = cells[categoryIndex + 1] || {};
+                    const amount = Number(amountCell.v !== undefined ? amountCell.v : String(amountCell.f || "").replace(/,/g, ""));
+                    const label = String(amountCell.f || amountCell.v || "");
+
+                    return { tier, amount, label };
+                }).filter((threshold) => threshold.tier && Number.isFinite(threshold.amount));
+
+                return [category, thresholds.sort((a, b) => a.tier - b.tier)];
+            }));
+
+            if (people.length) {
+                applyBadgeTiers();
+            }
         };
 
         badgeSearchInput.addEventListener("input", (event) => {
@@ -1016,6 +1610,21 @@
             setActiveView("tier");
         });
 
+        badgeCardViewButton.addEventListener("click", () => {
+            setActiveView("badge-card");
+        });
+
+        badgeCardSearch.addEventListener("input", renderBadgeCardResults);
+
+        badgeCardResults.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-badge-card-person]");
+            if (button) {
+                selectBadgeCardPerson(button.getAttribute("data-badge-card-person"));
+            }
+        });
+
+        downloadBadgeCardButton.addEventListener("click", downloadBadgeCardAsPdf);
+
         allStatusButton.addEventListener("click", () => {
             setStatusFilter("all");
         });
@@ -1025,6 +1634,7 @@
         });
 
         loadBadges();
+        loadBadgeThresholds();
     </script>
 </body>
 </html>

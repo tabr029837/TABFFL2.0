@@ -381,22 +381,40 @@
             margin-bottom: 4px;
         }
 
-        .badge-card-elite-heading {
+        .badge-card-tier-heading {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+            min-height: 27px;
             padding: 6px 2px;
             border-radius: 6px 6px 0 0;
+            color: #334155;
+            font-size: 0.66rem;
+            font-weight: 800;
+            line-height: 1;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .badge-card-tier-heading.tier-1 { background: #dbeafe; color: #1d4ed8; }
+        .badge-card-tier-heading.tier-2 { background: #ffedd5; color: #9a3412; }
+        .badge-card-tier-heading.tier-3 { background: #e2e8f0; color: #475569; }
+        .badge-card-tier-heading.tier-4 { background: #fef3c7; color: #854d0e; }
+
+        .badge-card-elite-heading {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+            min-height: 27px;
+            padding: 6px 2px;
             background: #334155;
             color: #fff;
             font-size: 0.68rem;
             font-weight: 800;
             letter-spacing: 0.08em;
+            line-height: 1;
             text-align: center;
-        }
-
-        .badge-card-total {
-            flex: 0 0 auto;
-            color: #334155;
-            font-size: 0.85rem;
-            font-weight: 700;
+            text-transform: uppercase;
         }
 
         .badge-card-category {
@@ -412,6 +430,10 @@
             padding-right: 6px;
             font-size: 0.88rem;
             font-weight: 800;
+        }
+
+        .badge-card-category-name.is-acquisitions {
+            font-size: 0.78rem;
         }
 
         .badge-card-slot {
@@ -450,6 +472,23 @@
             font-size: 0.65rem;
         }
 
+        .badge-card-stars.tier-3 {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .badge-card-stars.tier-3 span {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .badge-card-stars.tier-3 span:nth-child(1) { left: 50%; top: 34%; }
+        .badge-card-stars.tier-3 span:nth-child(2) { left: 38%; top: 60%; }
+        .badge-card-stars.tier-3 span:nth-child(3) { left: 62%; top: 60%; }
+
         .badge-card-stars.tier-5 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -479,6 +518,27 @@
             line-height: 1.15;
             text-align: center;
             overflow-wrap: anywhere;
+        }
+
+        .badge-card-earned-row {
+            display: grid;
+            grid-template-columns: minmax(125px, 1.1fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.05fr);
+            gap: 8px;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 2px solid #0f766e;
+        }
+
+        .badge-card-earned-label,
+        .badge-card-earned-count {
+            color: #334155;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .badge-card-earned-label {
+            text-align: left;
         }
 
         .badge-card-slot.tier-1 { color: var(--tier-1); }
@@ -526,18 +586,18 @@
             }
 
             .badge-card {
-                padding: 14px;
+                padding: 10px;
             }
 
             .badge-card-category {
-                grid-template-columns: minmax(68px, 1fr) repeat(4, minmax(25px, 0.7fr)) minmax(38px, 0.9fr);
-                gap: 3px;
+                grid-template-columns: minmax(58px, 1fr) repeat(4, minmax(32px, 0.7fr)) minmax(32px, 0.9fr);
+                gap: 2px;
                 min-height: 62px;
             }
 
             .badge-card-column-headings {
-                grid-template-columns: minmax(68px, 1fr) repeat(4, minmax(25px, 0.7fr)) minmax(38px, 0.9fr);
-                gap: 3px;
+                grid-template-columns: minmax(58px, 1fr) repeat(4, minmax(32px, 0.7fr)) minmax(32px, 0.9fr);
+                gap: 2px;
             }
 
             .badge-card-elite-heading {
@@ -546,6 +606,21 @@
 
             .badge-card-category-name {
                 font-size: 0.74rem;
+            }
+
+            .badge-card-category-name.is-acquisitions {
+                font-size: 0.66rem;
+            }
+
+            .badge-card-earned-row {
+                grid-template-columns: minmax(58px, 1fr) repeat(4, minmax(32px, 0.7fr)) minmax(32px, 0.9fr);
+                gap: 2px;
+            }
+
+            .badge-card-tier-heading,
+            .badge-card-earned-label,
+            .badge-card-earned-count {
+                font-size: 0.52rem;
             }
 
             .badge-card-medallion {
@@ -1275,6 +1350,9 @@
 
         function createBadgeCardMarkup(person) {
             const earnedBadges = getEarnedBadges(person);
+            const earnedCounts = [1, 2, 3, 4, 5].map((tier) => (
+                earnedBadges.filter((badge) => badge.tier >= tier).length
+            ));
             const categoryRows = badgeHeaders.map((category, index) => {
                 const badge = person.badges[index];
                 const earned = badge && badge.value && badge.value.toLowerCase() !== "none";
@@ -1301,7 +1379,7 @@
 
                 return `
                     <div class="badge-card-category">
-                        <div class="badge-card-category-name">${escapeBadgeCardText(category)}</div>
+                        <div class="badge-card-category-name${category === "Acquisitions" ? " is-acquisitions" : ""}">${escapeBadgeCardText(category)}</div>
                         ${slots}
                     </div>
                 `;
@@ -1314,13 +1392,22 @@
                             <p class="badge-card-kicker">TABFFL Badge Collector</p>
                             <h4>${escapeBadgeCardText(person.name)}</h4>
                         </div>
-                        <span class="badge-card-total">${earnedBadges.length} / ${badgeHeaders.length} earned</span>
                     </header>
-                    <div class="badge-card-column-headings" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
+                    <div class="badge-card-column-headings" aria-label="Badge tiers">
+                        <span></span>
+                        <span class="badge-card-tier-heading tier-1">Tier 1</span>
+                        <span class="badge-card-tier-heading tier-2">Tier 2</span>
+                        <span class="badge-card-tier-heading tier-3">Tier 3</span>
+                        <span class="badge-card-tier-heading tier-4">Tier 4</span>
                         <span class="badge-card-elite-heading">ELITE</span>
                     </div>
-                    <div class="badge-card-categories">${categoryRows}</div>
+                    <div class="badge-card-categories">
+                        ${categoryRows}
+                        <div class="badge-card-earned-row">
+                            <span class="badge-card-earned-label">Earned</span>
+                            ${earnedCounts.map((count) => `<span class="badge-card-earned-count">${count}/${badgeHeaders.length}</span>`).join("")}
+                        </div>
+                    </div>
                 </article>
             `;
         }
@@ -1373,20 +1460,28 @@
         .badge-card-header { display:flex; justify-content:space-between; align-items:end; gap:12px; padding-bottom:10px; margin-bottom:5px; border-bottom:2px solid #0f766e; }
         .badge-card-kicker { margin:0 0 4px; color:#0f766e; font:800 9pt Arial,sans-serif; letter-spacing:1px; text-transform:uppercase; }
         .badge-card-header h4 { margin:0; font-size:25pt; }
-        .badge-card-total { color:#334155; font:700 10pt Arial,sans-serif; }
         .badge-card-column-headings,.badge-card-category { display:grid; grid-template-columns:1.2fr repeat(4,1fr) 1.05fr; gap:8px; align-items:center; }
         .badge-card-column-headings { margin-bottom:4px; }
-        .badge-card-elite-heading { padding:6px 2px; border-radius:6px 6px 0 0; background:#334155; color:#fff; font:800 7pt Arial,sans-serif; letter-spacing:1px; text-align:center; }
+        .badge-card-tier-heading,.badge-card-elite-heading { display:grid; place-items:center; min-width:0; min-height:19pt; padding:4px 2px; border-radius:6px 6px 0 0; font:800 7pt Arial,sans-serif; line-height:1; text-align:center; text-transform:uppercase; }
+        .badge-card-tier-heading.tier-1 { background:#dbeafe; color:#1d4ed8; } .badge-card-tier-heading.tier-2 { background:#ffedd5; color:#9a3412; } .badge-card-tier-heading.tier-3 { background:#e2e8f0; color:#475569; } .badge-card-tier-heading.tier-4 { background:#fef3c7; color:#854d0e; }
+        .badge-card-elite-heading { background:#334155; color:#fff; letter-spacing:1px; }
         .badge-card-category { min-height:57px; border-bottom:1px solid #cbd5e1; }
         .badge-card-category-name { font:800 11pt Arial,sans-serif; }
+        .badge-card-category-name.is-acquisitions { font-size:9pt; }
         .badge-card-slot { display:grid; justify-items:center; gap:3px; min-width:0; color:#94a3b8; }
         .badge-card-medallion { display:grid; place-items:center; width:34px; height:34px; border:2px solid currentColor; border-radius:50%; font:800 9pt Arial,sans-serif; }
         .badge-card-stars { display:flex; align-items:center; justify-content:center; white-space:nowrap; line-height:1; }
+        .badge-card-stars.tier-3 { position:relative; display:block; width:100%; height:100%; }
+        .badge-card-stars.tier-3 span { position:absolute; transform:translate(-50%,-50%); line-height:1; }
+        .badge-card-stars.tier-3 span:nth-child(1) { left:50%; top:34%; } .badge-card-stars.tier-3 span:nth-child(2) { left:38%; top:60%; } .badge-card-stars.tier-3 span:nth-child(3) { left:62%; top:60%; }
         .badge-card-stars.tier-4 { display:grid; grid-template-columns:repeat(2,auto); grid-template-rows:repeat(2,auto); gap:0 1px; font-size:7pt; }
         .badge-card-stars.tier-5 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); place-self:center; width:60%; height:60%; font-size:6pt; }
         .badge-card-stars.tier-5 span { justify-self:center; align-self:center; line-height:1; }
         .badge-card-stars.tier-5 span:nth-child(1) { grid-area:1/2; } .badge-card-stars.tier-5 span:nth-child(2) { grid-area:2/3; } .badge-card-stars.tier-5 span:nth-child(3) { grid-area:3/3; } .badge-card-stars.tier-5 span:nth-child(4) { grid-area:3/1; } .badge-card-stars.tier-5 span:nth-child(5) { grid-area:2/1; }
         .badge-card-slot-label { color:#475569; font:8pt Arial,sans-serif; text-align:center; overflow-wrap:anywhere; }
+        .badge-card-earned-row { display:grid; grid-template-columns:1.2fr repeat(4,1fr) 1.05fr; gap:8px; align-items:center; padding-top:8px; border-top:2px solid #0f766e; }
+        .badge-card-earned-label,.badge-card-earned-count { color:#334155; font:800 8pt Arial,sans-serif; text-align:center; }
+        .badge-card-earned-label { text-align:left; }
         .badge-card-slot.tier-1 { color:var(--tier-1); } .badge-card-slot.tier-2 { color:var(--tier-2); } .badge-card-slot.tier-3 { color:var(--tier-3); } .badge-card-slot.tier-4 { color:var(--tier-4); }
         .badge-card-slot.tier-5 { align-self:stretch; padding:4px 0; border-radius:6px; background:#334155; color:#f8fafc; }
         .badge-card-slot.earned.tier-1 .badge-card-medallion { background:var(--tier-1-soft); } .badge-card-slot.earned.tier-2 .badge-card-medallion { background:var(--tier-2-soft); } .badge-card-slot.earned.tier-3 .badge-card-medallion { background:var(--tier-3-soft); } .badge-card-slot.earned.tier-4 .badge-card-medallion { background:var(--tier-4-soft); }
